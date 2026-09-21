@@ -1,23 +1,69 @@
-<div class="lg:flex lg:flex-row sm:flex-col">
-    <div class="w-full relative md:flex md:justify-center">
-        <img class="absolute size-[100px] lg:bottom-[5px] lg:left-[345px] z-10 md:left-[445px] md:bottom-[20px] lg:flex sm:hidden xs-hidden" src="./work-ilust.png" alt="work-emoji">
-        <img class="w-[400px] h-[420px] object-cover rounded-lg md:align-center sm:size-[400px] sm:mx-auto xs-mx-auto xs-w-img" src="./aboutme-left.png" alt="">
-        <span class="">
-            <style>
-                @keyframes slow-spin {
-                  0% { transform: rotate(0deg); }
-                  100% { transform: rotate(360deg); }
-                }
-                .slow-spin {
-                  animation: slow-spin 10s linear infinite; 
-                }
-              </style>
-            <img class="bg-white size-[180px] rounded-full absolute lg:left-[300px] lg:top-[260px] animate-spin slow-spin inline-block md:left-[400px] md:top-[260px] lg:flex sm:hidden xs-hidden" src="./spintext-aboutme.png" alt="">
-        </span>
+<div class="lg:flex lg:flex-row sm:flex-col lg:items-stretch">
+    
+    <!-- Image column -->
+    <div class="w-full lg:w-1/2 relative md:flex md:justify-center lg:self-stretch">
+        
+        <img
+            class="w-[400px] lg:w-full lg:h-full lg:min-h-[420px] object-cover rounded-lg sm:h-[420px] sm:mx-auto xs-mx-auto xs-w-img"
+            src="./aboutme-left.png"
+            alt="Joaquin Herrera working as a web developer"
+        >
+
+        <!-- Rotating badge -->
+        <div
+            class="absolute lg:right-[-60px] lg:bottom-[-45px] size-[180px] z-10 sm:hidden xs-hidden lg:flex items-center justify-center"
+        >
+            <img
+                class="absolute inset-0 size-full bg-white rounded-full slow-spin"
+                src="./spintext-aboutme.png"
+                alt=""
+            >
+
+            <img
+                class="relative z-10 size-[100px]"
+                src="./work-ilust.png"
+                alt="Work illustration"
+            >
+        </div>
+
     </div>
-    <div class="w-full sm:w-[85%] ml-[60px] lg:mt-[0px] md:mt-10 xs-w">
-        <h3 class="text-l font-bold text-yellow-400 mb-2 lg:text-start sm:text-center lg:mt-6 sm:mt-10 xs-center xs-mt-2">ABOUT ME</h3>
-        <h1 class="text-2xl font-bold gap-x-3 text-black/80 dark:text-white mb-4">Front-End Developer based in Buenos Aires, Argentina📍</h1>
-        <p>I'm a Web Developer with professional experience building and maintaining production websites using Webflow and modern web technologies. I specialize in scalable CMS-driven websites, custom JavaScript solutions, performance optimization, accessibility, and technical SEO.<br><br>My background in Business Administration and Accounting strengthened my analytical thinking and helps me approach technical challenges with both a business and user-focused mindset.
+
+    <!-- Content column -->
+    <div class="w-full lg:w-1/2 sm:w-[85%] lg:ml-[60px] lg:mt-0 md:mt-10 xs-w">
+        
+        <h3
+            class="text-l font-bold text-yellow-400 mb-2 lg:text-start sm:text-center lg:mt-6 sm:mt-10 xs-center xs-mt-2"
+        >
+            ABOUT ME
+        </h3>
+
+        <h2
+            class="text-2xl font-bold gap-x-3 text-black/80 dark:text-white mb-4"
+        >
+            Web Developer based in Buenos Aires, Argentina 📍
+        </h2>
+
+        <p class="text-gray-700 dark:text-gray-300">
+            I'm a Web Developer focused on building fast, scalable, and maintainable web experiences. My professional work centers around Webflow, JavaScript, CMS architecture, performance, and technical SEO, while my projects also span React, TypeScript, backend development, APIs, and workflow automation.
+            <br><br>
+            I enjoy working beyond the visual layer of a website, solving problems involving integrations, analytics, automation, and AI-assisted workflows. My background in Business Administration and Accounting also gives me a strong analytical and business-oriented approach to development.
+        </p>
+
     </div>
 </div>
+
+<style>
+    @keyframes slow-spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .slow-spin {
+        animation: slow-spin 10s linear infinite;
+    }
+</style>
