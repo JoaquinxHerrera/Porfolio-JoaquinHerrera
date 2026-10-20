@@ -20,6 +20,10 @@ import Sheets from '../icons/sheets.astro'
 import Grok from '../icons/Grok.astro'
 import Typescript from '../icons/Typescript.astro'
 import Supabase from '../icons/Supabase.astro'
+import GSAP from '../icons/GSAP.astro'
+import Threejs from '../icons/Threejs.astro'
+
+
 
 
 const TAGS = {
@@ -118,9 +122,27 @@ const TAGS = {
         class: 'bg-[#003159] text-white',
         icon: Supabase,
     },
+    GSAP:{
+        name: 'GSAP',
+        class: 'bg-[#003159] text-white',
+        icon: GSAP,
+    },
+    THREEJS:{
+        name: 'Threejs',
+        class: 'bg-[#003159] text-white',
+        icon: Threejs,
+    },
 
 }
 const PROJECTS = [
+    {
+        title:'AETHER — Immersive Product Concept',
+        description: 'A conceptual product experience exploring the intersection of technology, engineering, and futuristic design. Built with React, TypeScript, GSAP, and Three.js, featuring scroll-driven animations, interactive 3D visuals, and a responsive interface.',
+        link:'https://aether-two-ruby.vercel.app/',
+        github: 'https://github.com/JoaquinxHerrera/Aether',
+        image: '/projects/aether.png',
+        tags: [TAGS.REACT, TAGS.TYPESCRIPT, TAGS.TAILWIND, TAGS.GSAP, TAGS.THREEJS]
+    },
     {
         title:'Lead Management Automation',
         description: 'AI-powered lead management system that captures website inquiries, automatically scores lead priority, manages leads through an internal dashboard, and triggers Slack and email workflows based on lead activity',
