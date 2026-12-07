@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: SEO Gap Analysis & Conversion Tracking | Joaquin Herrera</title>
+<meta name="description" content="How I found why a B2B healthcare website wasn't ranking for its own services, and how I track leads and CTA clicks as GA4 conversions with GTM.">
+<style>
+  :root { --ink:#1c1f23; --muted:#5b6470; --line:#e3e6ea; --accent:#1f5fbf; --soft:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); line-height:1.6; background:#fff; }
+  .wrap { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
+  .eyebrow { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 10px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 14px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 28px; }
+  .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; padding:18px 20px; background:var(--soft); border-radius:10px; font-size:14px; margin-bottom:44px; }
+  .meta b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:2px; font-weight:600; }
+  h2 { font-size:24px; margin:52px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:18px; margin:30px 0 8px; }
+  p { margin:0 0 14px; }
+  ul, ol { padding-left:22px; margin:0 0 16px; }
+  li { margin-bottom:6px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:22px 0; }
+  .stat { border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .stat .n { font-size:26px; font-weight:700; color:var(--accent); line-height:1.1; }
+  .stat .l { font-size:13px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin:14px 0 20px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); background:var(--soft); }
+  .callout { border-left:3px solid var(--accent); background:var(--soft); padding:14px 18px; border-radius:0 8px 8px 0; margin:20px 0; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size:.9em; background:var(--soft); padding:1px 5px; border-radius:4px; }
+  pre { background:#0f1720; color:#e6edf3; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; padding:0; color:inherit; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0 20px; font-size:14px; }
+  .flow span { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:6px 10px; }
+  .flow i { color:var(--muted); font-style:normal; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .tags span { font-size:12.5px; border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--muted); }
+  footer { margin-top:60px; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--muted); }
+  footer a, .wrap a { color:var(--accent); }
+  @media (max-width:560px){ h1{font-size:27px;} .lede{font-size:17px;} table{font-size:13px;} th,td{padding:7px 6px;} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p style="margin:0 0 28px;font-size:14px"><a href="/">← Back to portfolio</a></p>
+
+  <p class="eyebrow">Case study · Technical SEO + Conversion tracking</p>
+  <h1>Why a B2B healthcare site wasn't ranking for its own services, and how to measure the leads it does get</h1>
+  <p class="lede">A self-initiated SEO gap analysis for the company I work for, plus a working GTM/GA4 setup that tracks HubSpot form submissions and CTA clicks as conversions.</p>
+
+  <div class="meta">
+    <div><b>Client</b>US healthcare technology company (B2B, pharma services)</div>
+    <div><b>My role</b>Web Developer. Led the analysis and built the tracking setup, working with an AI assistant</div>
+    <div><b>Tools</b>Semrush (free), Screaming Frog, Google Search, Claude (AI assistant), GTM, GA4, HubSpot, JSON-LD</div>
+    <div><b>Date</b>December 2026</div>
+  </div>
+
+  <h2>Context</h2>
+  <p>The company sells services to pharmaceutical manufacturers (hub services, patient support, direct-to-patient pharmacy). Its main website was being rebuilt in WordPress, and I was the developer working on it.</p>
+  <p>Nobody asked for an SEO review. I noticed that the site's organic traffic came almost entirely from people who already knew the brand, so I looked into why the service pages weren't bringing in new visitors, and wrote up what could be done without new pages or a redesign.</p>
+  <p>I did the hands-on work myself (Semrush, Screaming Frog, manual Google checks and the GTM/GA4 build), using an AI assistant to guide the process and help structure the findings.</p>
+
+  <h2>The problem</h2>
+  <p>Most organic visits came from branded searches: the company name, careers and its former name. Searches for the services themselves brought almost no traffic, even though each service had its own page.</p>
+  <p>The obvious guess was "the domain isn't strong enough". The data said otherwise.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="n">2 of 14</div><div class="l">target searches where the site ranked on page 1</div></div>
+    <div class="stat"><div class="n">~176</div><div class="l">words on the main service page</div></div>
+    <div class="stat"><div class="n">~650</div><div class="l">words on the competitor page that ranks</div></div>
+    <div class="stat"><div class="n">2×+</div><div class="l">referring domains vs. that competitor</div></div>
+  </div>
+
+  <h2>Process</h2>
+  <ol>
+    <li><b>Keyword research.</b> Built a list of 22 keywords around the company's services, with US volume, difficulty and cost-per-click from Semrush. CPCs of $5–$14 confirmed these searches bring buyers, not just readers.</li>
+    <li><b>Filtering by intent.</b> Removed high-volume terms that looked relevant but weren't. "Specialty pharmacy services" (1,000/mo) is mostly patients looking for a pharmacy; "eligibility and benefits verification" (390/mo) is mostly medical billing.</li>
+    <li><b>Manual SERP check.</b> Searched each of the 14 commercial keywords in incognito and recorded who ranked on page 1, to see what Google actually rewards for each search.</li>
+    <li><b>Competitor page review.</b> Compared the site's main service page with the two competitors that rank: word count, FAQ, proof points, title/H1, authority and backlinks.</li>
+    <li><b>Technical check.</b> Confirmed the page was indexed and that the title and H1 already contained the target keyword, to rule out a technical cause.</li>
+  </ol>
+
+  <h2>What I found</h2>
+
+  <h3>1. The gap is content, not authority</h3>
+  <table>
+    <tr><th></th><th>Client</th><th>Competitor A (ranks)</th><th>Competitor B</th></tr>
+    <tr><td>Service page body copy</td><td>~176 words</td><td>~650 words</td><td>~520 words</td></tr>
+    <tr><td>FAQ section</td><td>No</td><td>Yes (4 questions)</td><td>No</td></tr>
+    <tr><td>Service-specific proof points</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Keyword in title and H1</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Authority Score (Semrush)</td><td>26</td><td>30</td><td>n/a</td></tr>
+    <tr><td>Referring domains</td><td>More than 2× Competitor A</td><td>Baseline</td><td>n/a</td></tr>
+  </table>
+  <p>The site had similar authority and far more backlinks than the competitor that outranked it. What it lacked was a page that actually explained the service.</p>
+
+  <h3>2. The site wins when the search is specific</h3>
+  <p>It ranked #2 for "direct to patient cash pay pharmacy" and #6 for "specialty pharmacy hub services", both close matches to a page's wording. It didn't appear for broader, higher-volume versions like "pharma hub services" (320/mo).</p>
+
+  <h3>3. One target keyword meant something else to Google</h3>
+  <p>"Patient access solutions" (390/mo) looked like a perfect fit, but page 1 was entirely hospital admission and scheduling software. Optimizing for it would have attracted the wrong audience, so I recommended dropping it.</p>
+
+  <h3>4. Broad searches reward education</h3>
+  <p>Broad terms were led by trade publications, directories and consultancies, not by service providers. Ranking there needs educational content (a blog), not just a better service page.</p>
+
+  <h2>Recommendations</h2>
+  <p>Seven actions, ordered by expected impact. All of them could be done by the internal team with no new service pages and no change to site structure.</p>
+  <table>
+    <tr><th>#</th><th>Action</th><th>Effort</th><th>Impact</th></tr>
+    <tr><td>1</td><td>Expand the main service page from ~176 to 500–700 words: what each function does, how the process works, who it's for</td><td>Medium</td><td>High</td></tr>
+    <tr><td>2</td><td>Add an FAQ section with FAQPage schema, based on real search questions</td><td>Low</td><td>High</td></tr>
+    <tr><td>3</td><td>Add service-specific proof points, with figures supplied by the team that runs the service</td><td>Low</td><td>Medium</td></tr>
+    <tr><td>4</td><td>Publish three educational posts, each linking to its service page</td><td>Medium</td><td>Medium</td></tr>
+    <tr><td>5</td><td>Point "specialty pharmacy hub services" at the page that already ranks #6, not at a page that never mentions it</td><td>Low</td><td>Medium</td></tr>
+    <tr><td>6</td><td>Add Organization schema to the home page and validate all structured data</td><td>Low</td><td>Medium</td></tr>
+    <tr><td>7</td><td>Replace "patient access solutions" with pharma-specific terms</td><td>Low</td><td>Medium</td></tr>
+  </table>
+  <p>I also recommended <b>not</b> changing the service page's URL to include the keyword: the title and H1 already carry it, and a URL change would need a 301 redirect for a small gain.</p>
+
+  <div class="callout"><b>Status:</b> the proposal was shared with the marketing team, who found it useful, and is currently in internal review. No changes are live yet, so there are no ranking results to report.</div>
+
+  <h2>Part 2: Measuring the leads</h2>
+  <p>Better rankings only matter if you can see what they produce. The site's leads come through embedded HubSpot forms, which are hard to track: the form loads inside an iframe, so Google Tag Manager's built-in form trigger can't see the submission.</p>
+  <p>I built a test page to set up and verify the full tracking flow before using it on a production site.</p>
+
+  <h3>Form submissions as GA4 conversions</h3>
+  <div class="flow"><span>HubSpot form submitted</span><i>→</i><span>Listener pushes event to <code>dataLayer</code></span><i>→</i><span>GTM custom event trigger</span><i>→</i><span>GA4 event <code>generate_lead</code></span><i>→</i><span>Marked as key event</span></div>
+  <p>A Custom HTML tag in GTM listens for HubSpot's form-submission message and pushes an event to the <code>dataLayer</code>. A custom event trigger fires the GA4 tag, and the event is marked as a key event in GA4. Only the event name and form ID are sent, with no names, emails or other personal data.</p>
+
+  <h3>CTA clicks</h3>
+  <div class="flow"><span>Click on "Request a demo"</span><i>→</i><span>Built-in Click variables</span><i>→</i><span>Trigger: Click ID equals <code>cta-demo</code></span><i>→</i><span>GA4 event <code>cta_click</code></span></div>
+  <p>The CTA click sends <code>button_text</code> and <code>button_id</code> as parameters, so the same tag can report any button that gets an ID.</p>
+
+  <h3>FAQ schema</h3>
+  <p>The test page also includes FAQPage structured data in JSON-LD, with the same questions visible on the page, validated with zero errors in the Schema.org validator. It's the same pattern I recommended for the client's service page.</p>
+
+  <h3>How I verified it</h3>
+  <ul>
+    <li>Tested the triggers in GTM Preview mode before publishing.</li>
+    <li>Confirmed the events arriving in GA4 DebugView (for example, <code>cta_click</code> was received three times in testing).</li>
+    <li>Published the container only after both checks passed.</li>
+  </ul>
+
+  <h2>What I'd do next</h2>
+  <ul>
+    <li>Get Search Console access to confirm positions and see which queries already bring impressions.</li>
+    <li>Ship recommendations 1, 2 and 5 first: highest impact, least effort.</li>
+    <li>Re-check rankings for the target keywords 60–90 days after the changes go live, and compare organic leads in GA4 before and after.</li>
+  </ul>
+
+  <div class="tags"><span>Technical SEO</span><span>Keyword research</span><span>Search intent</span><span>Competitor analysis</span><span>Schema markup</span><span>Google Tag Manager</span><span>GA4</span><span>HubSpot</span><span>Conversion tracking</span></div>
+
+  <footer>
+    <p>Joaquin Herrera · Web Developer · Buenos Aires, Argentina<br>
+    <a href="https://porfolio-joaquin-herrera.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/joaquinherrera1/">LinkedIn</a></p>
+    <p>Company and competitor names are withheld. Figures come from Semrush's free plan (US estimates) and a manual Google check in December 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
